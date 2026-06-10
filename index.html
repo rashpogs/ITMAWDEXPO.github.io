@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITMAWD | Full Ecosystem</title>
+    <style>
+        /* --- ALL CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --bg-main: #f8f9fa;
+            --bg-card: #ffffff;
+            --primary: #ff5e3a;      
+            --dark-text: #1e1e24;
+            --light-text: #75758a;
+            --border: #edf0f4;
+            --green: #10b981;
+            --blue: #3b82f6;
+            --purple: #8b5cf6;
+            --amber: #f59e0b;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* --- LOGIN SCREEN UI --- */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Beautiful restaurant backdrop image with a subtle dark tint overlay */
+            background: linear-gradient(135deg, rgba(255, 94, 58, 0.8) 0%, rgba(30, 30, 36, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .login-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            position: relative;
+        }
+
+        .login-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .login-box h1 span {
+            color: var(--primary);
+        }
+
+        .login-box p {
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .login-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background: #f1f3f6;
+            padding: 0.3rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            gap: 2px;
+        }
+
+        .login-tab-btn {
+            border: none;
+            background: none;
+            padding: 0.6rem 0.1rem;
+            font-weight: 700;
+            font-size: 0.72rem;
+            cursor: pointer;
+            border-radius: 6px;
+            color: var(--light-text);
+            white-space: nowrap;
+        }
+
+        .login-tab-btn.active {
+            background: white;
+            color: var(--dark-text);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+            background: #fdfdfd;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* --- MAIN APP FRAMEWORK --- */
+        .app-container {
+            display: none; 
+            grid-template-columns: 240px 1fr 350px;
+            height: 100vh;
+        }
+
+        .app-container.full-view {
+            grid-template-columns: 240px 1fr;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .side-menu {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .side-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .side-menu a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: 600;
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .side-menu li.active a, .side-menu a:hover {
+            background: #fff0ec;
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: #f1f3f6;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        /* Main Content Panel */
+        .main-content {
+            padding: 2.5rem;
+            overflow-y: auto;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cat-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--light-text);
+            white-space: nowrap;
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .food-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .food-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .food-details {
+            padding: 1.2rem;
+        }
+
+        .food-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .add-to-cart {
+            background: var(--dark-text);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Type Badges */
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-cashier { background: #e0f2fe; color: var(--blue); }
+        .badge-customer { background: #f3e8ff; color: var(--purple); }
+
+        /* Cart Panel layout */
+        .cart-sidebar {
+            background: white;
+            border-left: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .cart-items-container {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .empty-message {
+            color: var(--light-text);
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-summary {
+            background: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkout-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Owner Management Cards */
+        .owner-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card h3 {
+            color: var(--light-text);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark-text);
+        }
+
+        .kitchen-done-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* Area Status Grid */
+        .area-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .area-column {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            min-height: 400px;
+        }
+        .area-column h3 {
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .big-ticket {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary);
+        }
+
+        /* Toggle Floating Cart Button for Mobile view */
+        .mobile-cart-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 94, 58, 0.4);
+            z-index: 999;
+            cursor: pointer;
+        }
+
+
+        /* =======================================================
+           📱 MOBILE & TABLET MEDIA QUERIES (THE MOBILE FIXES)
+           ======================================================= */
+        @media (max-width: 992px) {
+            /* Transform 3-column frame into 1 single column */
+            .app-container {
+                grid-template-columns: 1fr !important;
+                height: auto;
+                min-height: 100vh;
+                display: none; /* Controlled by engine */
+            }
+
+            /* Convert side navigation bar into a modern top navbar header */
+            .sidebar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1rem;
+                height: 70px;
+                position: sticky;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .side-menu {
+                display: flex;
+                margin-top: 0;
+                gap: 0.5rem;
+            }
+
+            .side-menu li {
+                margin-bottom: 0;
+            }
+
+            .side-menu a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .sidebar > div:last-child {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            #sidebar-user-footer {
+                display: none; /* Hide footer name on small mobile headers */
+            }
+
+            .logout-btn {
+                margin-top: 0;
+                padding: 0.5rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+
+            /* Expand canvas content sizes */
+            .main-content {
+                padding: 1.2rem;
+                padding-bottom: 80px; /* Space so content isn't blocked by floating button */
+            }
+
+            .app-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            /* Push the slide-out checkout cart overlay style */
+            .cart-sidebar {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                max-width: 360px;
+                height: calc(100vh - 70px);
+                z-index: 998;
+                box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .cart-sidebar.open {
+                right: 0;
+            }
+
+            /* Display the floating cart action trigger button on mobile views */
+            .mobile-cart-toggle.visible {
+                display: block;
+            }
+
+            /* Fix system boards back down to single layouts */
+            .area-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            /* Responsive layout configurations for ultra narrow mobile viewports */
+            .login-box {
+                padding: 1.5rem 1rem;
+            }
+            .login-box h1 {
+                font-size: 2rem;
+            }
+            .login-tabs {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+            .side-menu a {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.6rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Mobile Cart Trigger button -->
+    <button id="mobile-cart-trigger" class="mobile-cart-toggle" onclick="toggleMobileCart()">View Cart (0) 🛒</button>
+
+    <!-- ================= 1. LOGIN SCREEN ================= -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-box">
+            <h1>ITMAWD<span>.</span></h1>
+            <p>Select your system terminal view profile below</p>
+            
+            <div class="login-tabs">
+                <button id="tab-btn-customer" class="login-tab-btn active" onclick="selectLoginRole('customer')">Customer</button>
+                <button id="tab-btn-orders_area" class="login-tab-btn" onclick="selectLoginRole('orders_area')">Orders</button>
+                <button id="tab-btn-cashier" class="login-tab-btn" onclick="selectLoginRole('cashier')">Cashier</button>
+                <button id="tab-btn-kitchen" class="login-tab-btn" onclick="selectLoginRole('kitchen')">Kitchen</button>
+                <button id="tab-btn-owner" class="login-tab-btn" onclick="selectLoginRole('owner')">Owner</button>
+            </div>
+
+            <!-- Identity Fields for Customer -->
+            <div id="identity-fields">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="full-name" placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label>Classification Profile</label>
+                    <select id="role-select" onchange="toggleDynamicField()">
+                        <option value="student">Student</option>
+                        <option value="outsider">Outsider</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="dynamic-label">Section</label>
+                    <input type="text" id="dynamic-input" placeholder="e.g. Grade 11 - Gold">
+                </div>
+            </div>
+
+            <!-- Password Container -->
+            <div class="form-group" id="password-field-container" style="display: none;">
+                <label>Terminal Security Password</label>
+                <input type="password" id="terminal-password" placeholder="••••••••••••">
+            </div>
+
+            <button class="login-btn" onclick="handleLogin()">Launch Portal View</button>
+        </div>
+    </div>
+
+
+    <!-- ================= 2. MAIN APPLICATION INSTANCE ================= -->
+    <div id="main-app" class="app-container">
+        
+        <!-- Sidebar Navigation (Converts into topbar header on mobile) -->
+        <aside class="sidebar">
+            <div>
+                <div class="logo">ITMAWD<span>.</span></div>
+                <p id="nav-system-tag" style="font-size: 0.75rem; letter-spacing: 1px; font-weight: 700; color: var(--primary); margin-top: 0.2rem;"></p>
+            </div>
+            
+            <ul class="side-menu" id="app-side-menu"></ul>
+
+            <div>
+                <div style="font-size:0.85rem; color:var(--light-text)" id="sidebar-user-footer">Active Mode</div>
+                <button class="logout-btn" onclick="logout()">Switch Portals 🔄</button>
+            </div>
+        </aside>
+
+        <!-- Main Display Canvas -->
+        <main class="main-content">
+            
+            <!-- VIEW A: FOOD MENU GRID -->
+            <div id="view-menu" class="app-view-content" style="display: none;">
+                <header class="app-header">
+                    <h2>Welcome, <span id="header-user-name">User</span>! 👋</h2>
+                    <div id="order-type-indicator" style="font-weight: 700; padding: 0.5rem 1rem; background: white; border-radius: 8px; border: 1px solid var(--border);"></div>
+                </header>
+
+                <div class="categories">
+                    <button class="cat-btn active" onclick="filterMenu('all')">All Food</button>
+                    <button class="cat-btn" onclick="filterMenu('burger')">Burgers</button>
+                    <button class="cat-btn" onclick="filterMenu('pizza')">Pizza</button>
+                    <button class="cat-btn" onclick="filterMenu('healthy')">Healthy</button>
+                </div>
+
+                <section class="food-grid">
+                    <div class="food-item" data-category="burger">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="Smash Burger">
+                        <div class="food-details">
+                            <h3>ITMAWD Classic Smash</h3>
+                            <p style="color:var(--light-text); font-size:0.85rem;">Angus beef, cheddar, house sauce.</p>
+                            <div class="food-footer">
+                                <span style="font-weight:700;">$9.99</span>
+                                <button class="add-to-cart" onclick="addToCart('ITMAWD Classic Smash', 9.99)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-item" data-category="pizza">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" alt="Margherita Pizza">
+                        <div class="food-details">
+                            <h3>Margherita Pizza</h3>
+                            <p style="color:var(--light-text); font-size:0.85rem;">Fresh mozzarella, basil, olive oil.</p>
+                            <div class="food-footer">
+                                <span style="font-weight:700;">$12.49</span>
+                                <button class="add-to-cart" onclick="addToCart('Margherita Pizza', 12.49)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-item" data-category="healthy">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" alt="Avocado Bowl">
+                        <div class="food-details">
+                            <h3>ITMAWD Chicken Bowl</h3>
+                            <p style="color:var(--light-text); font-size:0.85rem;">Grilled chicken, quinoa, avocado.</p>
+                            <div class="food-footer">
+                                <span style="font-weight:700;">$11.25</span>
+                                <button class="add-to-cart" onclick="addToCart('ITMAWD Chicken Bowl', 11.25)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW B: RECEIPTS HISTORY LOG -->
+            <div id="view-orders-history" class="app-view-content" style="display: none;">
+                <header class="app-header"><h2>Receipt Log History</h2></header>
+                <p id="no-orders-msg" class="empty-message">No system orders logged in this active frame session yet.</p>
+                <div id="orders-log-list"></div>
+            </div>
+
+            <!-- VIEW C: KITCHEN INCOMING MONITOR -->
+            <div id="view-kitchen" class="app-view-content" style="display: none;">
+                <header class="app-header"><h2>🍳 Kitchen Processing Monitor</h2></header>
+                <p id="kitchen-empty-msg" class="empty-message">All caught up! No pending food preparation tickets outstanding.</p>
+                <div id="kitchen-orders-container" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:1.5rem;"></div>
+            </div>
+
+            <!-- VIEW D: OWNER PORTAL -->
+            <div id="view-owner" class="app-view-content" style="display: none;">
+                <header class="app-header"><h2>📊 Administrative Revenue Dashboard</h2></header>
+                <div class="owner-stats-grid">
+                    <div class="stat-card" style="border-left: 5px solid var(--blue);">
+                        <h3>Cashier Counter Orders</h3>
+                        <p id="owner-cashier-count">0 Orders</p>
+                        <small id="owner-cashier-rev" style="color: var(--green); font-weight:bold;">Income: $0.00</small>
+                    </div>
+                    <div class="stat-card" style="border-left: 5px solid var(--purple);">
+                        <h3>Customer Online Orders</h3>
+                        <p id="owner-customer-count">0 Orders</p>
+                        <small id="owner-customer-rev" style="color: var(--green); font-weight:bold;">Income: $0.00</small>
+                    </div>
+                    <div class="stat-card" style="background: var(--dark-text); color: white;">
+                        <h3 style="color: #a1a1b5;">Total Gross Metrics</h3>
+                        <p style="color: #fff;" id="owner-total-orders-count">0 Orders</p>
+                        <span style="color: var(--green); font-weight:800; font-size:1.4rem;" id="owner-total-revenue">$0.00</span>
+                    </div>
+                </div>
+                <h3 style="margin-bottom: 1rem;">Detailed System Master Ledger</h3>
+                <div id="owner-ledger-list" style="background:white; border-radius:12px; border:1px solid var(--border); overflow:hidden;">
+                    <p class="empty-message" id="owner-ledger-empty" style="padding:2rem;">No system transactions processed yet.</p>
+                </div>
+            </div>
+
+            <!-- VIEW E: ORDERS AREA PORTAL -->
+            <div id="view-orders-area" class="app-view-content" style="display: none;">
+                <header class="app-header">
+                    <div>
+                        <h2>📢 Live Food Queue Board</h2>
+                        <p style="color: var(--light-text); margin-top:0.2rem;">Showing active orders currently processing in our facility.</p>
+                    </div>
+                </header>
+                <div class="area-grid">
+                    <div class="area-column">
+                        <h3 style="color: var(--amber);">Preparing 🍳</h3>
+                        <div id="area-preparing-list"></div>
+                    </div>
+                    <div class="area-column">
+                        <h3 style="color: var(--green);">Ready for Pickup 🛍️</h3>
+                        <div id="area-ready-list"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Cart Sidebar Rail (Transforms into slick drawer layout slider overlay on mobile screens) -->
+        <aside id="app-cart-rail" class="cart-sidebar">
+            <h3>Checkout Cart</h3>
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+            <div id="cart-items" class="cart-items-container">
+                <p class="empty-message">Your cart is empty.</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row" style="color:var(--light-text)"><span>Subtotal</span><span id="subtotal-price">$0.00</span></div>
+                <div class="summary-row" style="color:var(--light-text); margin-top:0.4rem;"><span>Service/Tax Fee</span><span>$3.99</span></div>
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+                <div class="summary-row total" style="font-weight: 700; font-size:1.1rem;"><span>Total</span><span id="total-price">$0.00</span></div>
+                <button class="checkout-btn" onclick="processCheckout()">Submit Order Receipt</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- ================= 3. JAVASCRIPT SYSTEM ENGINE ================= -->
+    <script>
+        let currentRole = 'customer'; 
+        let cart = [];
+        let globalOrdersLedger = []; 
+
+        // Password Configuration Registry
+        const SECURITY_KEYS = {
+            orders_area: "rashley pogi",
+            cashier: "ITMAWD12367",
+            kitchen: "weloveitmawddish",
+            owner: "12367eyy"
+        };
+
+        function selectLoginRole(role) {
+            currentRole = role;
+            document.querySelectorAll('.login-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-btn-${role}`).classList.add('active');
+
+            const identityFields = document.getElementById('identity-fields');
+            const passwordContainer = document.getElementById('password-field-container');
+
+            if (role === 'customer') {
+                identityFields.style.display = 'block';
+                passwordContainer.style.display = 'none';
+            } else {
+                identityFields.style.display = 'none';
+                passwordContainer.style.display = 'block';
+            }
+            document.getElementById('terminal-password').value = '';
+        }
+
+        function toggleDynamicField() {
+            const classification = document.getElementById('role-select').value;
+            const label = document.getElementById('dynamic-label');
+            const input = document.getElementById('dynamic-input');
+            if (classification === 'student') {
+                label.innerText = 'Section';
+                input.placeholder = 'e.g. Grade 11 - Gold';
+                input.type = 'text';
+            } else {
+                label.innerText = 'Phone Number';
+                input.placeholder = 'e.g. +1 555-0199';
+                input.type = 'tel';
+            }
+            input.value = '';
+        }
+
+        function handleLogin() {
+            if (currentRole !== 'customer') {
+                const enteredPassword = document.getElementById('terminal-password').value;
+                if (enteredPassword !== SECURITY_KEYS[currentRole]) {
+                    alert("❌ ACCESS DENIED: Invalid Terminal Security Password.");
+                    return;
+                }
+            }
+
+            const container = document.getElementById('main-app');
+            const rail = document.getElementById('app-cart-rail');
+            const navTag = document.getElementById('nav-system-tag');
+            const sidebarFooter = document.getElementById('sidebar-user-footer');
+            const typeIndicator = document.getElementById('order-type-indicator');
+            const mobileBtn = document.getElementById('mobile-cart-trigger');
+            
+            container.style.display = 'grid';
+            container.classList.remove('full-view');
+            rail.style.display = 'flex';
+            rail.classList.remove('open'); 
+
+            if (currentRole === 'customer' || currentRole === 'cashier') {
+                let displayName = "Cashier Station";
+                mobileBtn.classList.add('visible'); // Show cart button for buying roles
+                
+                if (currentRole === 'customer') {
+                    const name = document.getElementById('full-name').value.trim();
+                    const spec = document.getElementById('dynamic-input').value.trim();
+                    if(!name || !spec) return alert("Please specify user identification credentials.");
+                    displayName = name;
+                    
+                    navTag.innerText = "CUSTOMER";
+                    typeIndicator.innerText = "🛒 Online Order";
+                    typeIndicator.style.color = "var(--purple)";
+                } else {
+                    navTag.innerText = "CASHIER";
+                    typeIndicator.innerText = "📟 Counter Sale";
+                    typeIndicator.style.color = "var(--blue)";
+                }
+                
+                document.getElementById('header-user-name').innerText = displayName;
+                sidebarFooter.innerText = `User: ${displayName}`;
+                
+                setupSidebarMenu([
+                    { label: "🍔 Menu", active: true, action: "switchSubView('view-menu')" },
+                    { label: "📦 Receipts", active: false, action: "switchSubView('view-orders-history')" }
+                ]);
+                switchSubView('view-menu');
+                renderHistoryLogs();
+            } 
+            else {
+                // Non-buying screens don't require the slide-out user shopping checkout cart
+                container.classList.add('full-view');
+                rail.style.display = 'none';
+                mobileBtn.classList.remove('visible');
+                
+                if (currentRole === 'orders_area') {
+                    navTag.innerText = "ORDERS";
+                    sidebarFooter.innerText = "Public Screen";
+                    setupSidebarMenu([{ label: "📢 Live Queue Board", active: true, action: "" }]);
+                    switchSubView('view-orders-area');
+                    renderOrdersAreaBoard();
+                }
+                else if (currentRole === 'kitchen') {
+                    navTag.innerText = "KITCHEN";
+                    sidebarFooter.innerText = "Station #1";
+                    setupSidebarMenu([{ label: "🍳 Active Tickets", active: true, action: "" }]);
+                    switchSubView('view-kitchen');
+                    renderKitchenBoard();
+                } 
+                else if (currentRole === 'owner') {
+                    navTag.innerText = "OWNER ADMIN";
+                    sidebarFooter.innerText = "Executive Admin";
+                    setupSidebarMenu([{ label: "📊 Analytics Ledger", active: true, action: "" }]);
+                    switchSubView('view-owner');
+                    renderOwnerKPIs();
+                }
+            }
+
+            document.getElementById('login-screen').style.display = 'none';
+        }
+
+        function setupSidebarMenu(items) {
+            const menu = document.getElementById('app-side-menu');
+            menu.innerHTML = '';
+            items.forEach((item) => {
+                const li = document.createElement('li');
+                if(item.active) li.classList.add('active');
+                li.innerHTML = `<a href="#" onclick="${item.action ? item.action : 'void(0)'}; updateActiveNavHighlight(this)">${item.label}</a>`;
+                menu.appendChild(li);
+            });
+        }
+
+        function updateActiveNavHighlight(element) {
+            if(element.getAttribute('onclick').includes('void')) return;
+            document.querySelectorAll('.side-menu li').forEach(li => li.classList.remove('active'));
+            element.parentElement.classList.add('active');
+            // Close mobile cart layout drawer down if navigating views
+            document.getElementById('app-cart-rail').classList.remove('open');
+        }
+
+        function switchSubView(viewId) {
+            document.querySelectorAll('.app-view-content').forEach(v => v.style.display = 'none');
+            document.getElementById(viewId).style.display = 'block';
+        }
+
+        // Mobile drawer panel toggle logic
+        function toggleMobileCart() {
+            const rail = document.getElementById('app-cart-rail');
+            rail.classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const mobileBtn = document.getElementById('mobile-cart-trigger');
+            
+            mobileBtn.innerText = `View Cart (${cart.length}) 🛒`;
+
+            if(cart.length === 0) {
+                container.innerHTML = '<p class="empty-message">Your cart is empty.</p>';
+                document.getElementById('subtotal-price').innerText = "$0.00";
+                document.getElementById('total-price').innerText = "$0.00";
+                return;
+            }
+            container.innerHTML = '';
+            let subtotal = 0;
+            cart.forEach((item, i) => {
+                subtotal += item.price;
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.innerHTML = `<div><h4>${item.name}</h4><p style="color:var(--primary); font-size:0.9rem; font-weight:600;">$${item.price}</p></div>
+                                 <button style="border:none; background:none; cursor:pointer;" onclick="removeCartItem(${i})">❌</button>`;
+                container.appendChild(div);
+            });
+            document.getElementById('subtotal-price').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('total-price').innerText = `$${(subtotal + 3.99).toFixed(2)}`;
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function processCheckout() {
+            if(cart.length === 0) return alert("Select products before generating tickets.");
+            
+            const ticketID = Math.floor(100 + Math.random() * 9000);
+            const subtotal = cart.reduce((s, item) => s + item.price, 0);
+            const finalTotal = subtotal + 3.99;
+            const itemString = cart.map(i => i.name).join(", ");
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const systemType = (currentRole === 'cashier') ? 'Cashier' : 'Customer';
+
+            globalOrdersLedger.push({
+                id: ticketID,
+                items: itemString,
+                total: finalTotal.toFixed(2),
+                time: time,
+                type: systemType, 
+                status: 'Preparing 🍳'
+            });
+
+            alert(`🎉 Success! Ticket Registered.\nType: ${systemType.toUpperCase()} ORDER\nYour Ticket ID number is: #ITMAWD-${ticketID}`);
+            
+            cart = [];
+            updateCartUI();
+            renderHistoryLogs();
+            document.getElementById('app-cart-rail').classList.remove('open'); // Auto close drawer
+        }
+
+        function renderHistoryLogs() {
+            const emptyMsg = document.getElementById('no-orders-msg');
+            const list = document.getElementById('orders-log-list');
+            list.innerHTML = '';
+            
+            if(globalOrdersLedger.length === 0) {
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            emptyMsg.style.display = 'none';
+            globalOrdersLedger.forEach(o => {
+                const typeClass = o.type === 'Cashier' ? 'badge-cashier' : 'badge-customer';
+                const labelText = o.type === 'Cashier' ? 'Counter' : 'Online';
+                
+                const card = document.createElement('div');
+                card.style.cssText = "background:white; padding:1.2rem; border-radius:12px; margin-bottom:1rem; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap: 1rem;";
+                card.innerHTML = `<div>
+                                    <div style="margin-bottom: 0.3rem;"><span class="badge ${typeClass}">${labelText}</span></div>
+                                    <h4 style='color:var(--primary);'>Order #ITMAWD-${o.id}</h4>
+                                    <p style='font-size:0.9rem; margin:0.2rem 0;'>${o.items}</p>
+                                    <small style='color:var(--light-text);'>Logged at ${o.time}</small>
+                                  </div>
+                                  <div style='text-align:right; flex-shrink: 0;'><b style='display:block;'>$${o.total}</b><span style='font-size:0.8rem; font-weight:600; color:var(--primary); white-space:nowrap;'>${o.status}</span></div>`;
+                list.appendChild(card);
+            });
+        }
+
+        function renderKitchenBoard() {
+            const container = document.getElementById('kitchen-orders-container');
+            const emptyMsg = document.getElementById('kitchen-empty-msg');
+            container.innerHTML = '';
+
+            const activeTickets = globalOrdersLedger.filter(o => o.status.includes('Preparing'));
+
+            if(activeTickets.length === 0) {
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            emptyMsg.style.display = 'none';
+
+            activeTickets.forEach(t => {
+                const typeClass = t.type === 'Cashier' ? 'badge-cashier' : 'badge-customer';
+                const labelText = t.type === 'Cashier' ? 'Counter' : 'Online';
+                
+                const box = document.createElement('div');
+                box.style.cssText = "background:white; padding:1.5rem; border-radius:12px; border:1px solid var(--border);";
+                box.innerHTML = `<div style='display:flex; justify-content:space-between; margin-bottom:1rem;'>
+                                    <div><span class="badge ${typeClass}" style="margin-right:0.5rem;">${labelText}</span><span style='font-weight:700; color:var(--primary);'>Ticket #${t.id}</span></div>
+                                    <small style='color:var(--light-text);'>${t.time}</small>
+                                 </div>
+                                 <p style='font-size:1.1rem; font-weight:600; margin-bottom:1.5rem;'>${t.items}</p>
+                                 <button class='kitchen-done-btn' onclick='completeKitchenTicket(${t.id})'>Mark as Cooked ✓</button>`;
+                container.appendChild(box);
+            });
+        }
+
+        function completeKitchenTicket(id) {
+            const match = globalOrdersLedger.find(o => o.id === id);
+            if(match) match.status = "Ready for Pickup 🛍️";
+            renderKitchenBoard();
+        }
+
+        function renderOrdersAreaBoard() {
+            const prepContainer = document.getElementById('area-preparing-list');
+            const readyContainer = document.getElementById('area-ready-list');
+            
+            prepContainer.innerHTML = '';
+            readyContainer.innerHTML = '';
+
+            const preparingOrders = globalOrdersLedger.filter(o => o.status === 'Preparing 🍳');
+            const readyOrders = globalOrdersLedger.filter(o => o.status === 'Ready for Pickup 🛍️');
+
+            if(preparingOrders.length === 0) prepContainer.innerHTML = '<p class="empty-message" style="margin-top:1.5rem;">No orders cooking.</p>';
+            if(readyOrders.length === 0) readyContainer.innerHTML = '<p class="empty-message" style="margin-top:1.5rem;">No packages waiting.</p>';
+
+            preparingOrders.forEach(o => {
+                const element = document.createElement('div');
+                element.className = 'big-ticket';
+                element.innerHTML = `<span>#${o.id}</span> <span style="font-size:0.8rem; background:#fff0ec; padding:4px 8px; border-radius:4px; font-weight:normal;">${o.time}</span>`;
+                prepContainer.appendChild(element);
+            });
+
+            readyOrders.forEach(o => {
+                const element = document.createElement('div');
+                element.className = 'big-ticket';
+                element.style.borderColor = 'var(--green)';
+                element.innerHTML = `<span>#${o.id}</span> <button class="kitchen-done-btn" style="padding:4px 8px; font-size:0.75rem;" onclick="clearFromQueue(${o.id})">Take Order ✓</button>`;
+                readyContainer.appendChild(element);
+            });
+        }
+
+        function clearFromQueue(id) {
+            const match = globalOrdersLedger.find(o => o.id === id);
+            if(match) match.status = "Completed & Served ✅";
+            renderOrdersAreaBoard();
+        }
+
+        function renderOwnerKPIs() {
+            let cashierCount = 0; let cashierRev = 0;
+            let customerCount = 0; let customerRev = 0;
+
+            globalOrdersLedger.forEach(o => {
+                let amount = parseFloat(o.total);
+                if(o.type === 'Cashier') { cashierCount++; cashierRev += amount; } 
+                else { customerCount++; customerRev += amount; }
+            });
+
+            document.getElementById('owner-cashier-count').innerText = `${cashierCount} Orders`;
+            document.getElementById('owner-cashier-rev').innerText = `Income: $${cashierRev.toFixed(2)}`;
+            document.getElementById('owner-customer-count').innerText = `${customerCount} Orders`;
+            document.getElementById('owner-customer-rev').innerText = `Income: $${customerRev.toFixed(2)}`;
+            document.getElementById('owner-total-orders-count').innerText = `${globalOrdersLedger.length} Total Orders`;
+            document.getElementById('owner-total-revenue').innerText = `$${(cashierRev + customerRev).toFixed(2)}`;
+
+            const ledgerContainer = document.getElementById('owner-ledger-list');
+            ledgerContainer.innerHTML = '';
+            if(globalOrdersLedger.length === 0) {
+                ledgerContainer.innerHTML = '<p class="empty-message" style="padding:2rem;">No system transactions processed yet.</p>';
+                return;
+            }
+
+            globalOrdersLedger.forEach(o => {
+                const typeClass = o.type === 'Cashier' ? 'badge-cashier' : 'badge-customer';
+                const labelText = o.type === 'Cashier' ? 'Counter' : 'Online';
+                const row = document.createElement('div');
+                row.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; border-bottom:1px solid var(--border); background:white; font-size:0.95rem; gap:1rem; flex-wrap:wrap;";
+                row.innerHTML = `<span><span class="badge ${typeClass}" style="margin-right:1rem;">${labelText}</span><b>#${o.id}</b> (${o.items})</span>
+                                 <span>[${o.status}] | <span style='color:var(--green); font-weight:700;'>+$${o.total}</span></span>`;
+                ledgerContainer.appendChild(row);
+            });
+        }
+
+        function logout() {
+            document.getElementById('terminal-password').value = ''; 
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('mobile-cart-trigger').classList.remove('visible');
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.food-item');
+            
+            // Fixed touch architecture for mobile category arrays
+            const eventTarget = event ? event.target : null;
+            if(eventTarget && eventTarget.classList.contains('cat-btn')) {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                eventTarget.classList.add('active');
+            }
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
